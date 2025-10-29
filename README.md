@@ -1,12 +1,12 @@
 # TDE 03 - Detecção de Fraude com Apache Kafka
 
-## ��� Descrição
+## Descrição
 Projeto desenvolvido para o TDE 03 da disciplina de Sistemas Distribuídos.  
 O sistema simula transações financeiras e detecta possíveis fraudes em tempo real usando Apache Kafka.
 
 ---
 
-## ��� Estrutura do Projeto
+## Estrutura do Projeto
 
 - producer/ → envia transações simuladas a cada 3 segundos.
 - consumer/ → lê transações, detecta fraudes e salva no PostgreSQL.
@@ -15,11 +15,11 @@ O sistema simula transações financeiras e detecta possíveis fraudes em tempo 
 
 ---
 
-## ⚙️ Como Executar
+## Como Executar
 
 ### 1. Inicie os containers Docker:
 ```bash
-docker-compose up
+docker-compose up -d
 ```
 
 ### 2. Ative o ambiente virtual:
@@ -39,7 +39,7 @@ python consumer/consumer.py
 
 ---
 
-## ���️‍♂️ Regras de Fraude Implementadas
+## Regras de Fraude Implementadas
 
 - **ALTO_VALOR:** transação com valor >= 10000.  
 - **TEMPO_60s:** mesmo cliente com 4 transações em menos de 60 segundos.  
@@ -47,30 +47,29 @@ python consumer/consumer.py
 
 ---
 
-## ��� Banco de Dados
+## Banco de Dados
 
 Tabela: `transacoes`
 
-| Campo | Tipo | Descrição |
-|--------|------|------------|
-| id | SERIAL | Chave primária |
-| id_transacao | VARCHAR | Identificador da transação |
-| id_cliente | VARCHAR | Identificador do cliente |
-| valor | NUMERIC | Valor da transação |
-| country | VARCHAR | País da transação |
-| city | VARCHAR | Cidade da transação |
-| hora | TIMESTAMP | Momento da transação |
-| fraude | BOOLEAN | Se foi detectada fraude |
-| motivos | TEXT | Motivos da fraude |
-| raw | JSONB | Dados completos da transação |
+| Campo        | Tipo      | Descrição                 |
+| ------------ | --------- | ------------------------- |
+| id_transacao | VARCHAR   | ID único da transação     |
+| id_cliente   | VARCHAR   | Identificador do cliente  |
+| valor        | NUMERIC   | Valor da transação        |
+| country      | VARCHAR   | País                      |
+| city         | VARCHAR   | Cidade                    |
+| hora         | TIMESTAMP | Momento                   |
+| fraude       | BOOLEAN   | Se foi detectada fraude   |
+| motivos      | TEXT      | Motivos da fraude         |
+| raw          | JSONB     | Dados brutos da transação |
 
 ---
 
-## ��� Prints e Logs
+## Prints e Logs
 As fraudes detectadas aparecem no console do `consumer`, por exemplo:
 
 ```
-��� FRAUDE DETECTADA ���
+     FRAUDE DETECTADA
 Cliente: 28d2c536-f65c-40d5-937c-3cb0bb79e5fc
 Motivos: ALTO_VALOR, TEMPO_60s
 Valor: 426676.00 | Cidade: São Paulo
@@ -78,5 +77,5 @@ Valor: 426676.00 | Cidade: São Paulo
 
 ---
 
-## ���‍��� Autor
+## Autor
 Lemuel Lopes Sousa

@@ -3,12 +3,8 @@ import json
 import psycopg2
 from datetime import datetime, timedelta
 
-# Função que gera transações aleatórias para o Kafka
-
-
-# ==============================
 # CONFIGURAÇÕES DO BANCO DE DADOS
-# ==============================
+
 conn = psycopg2.connect(
     host="localhost",
     database="tde_db",
@@ -17,9 +13,9 @@ conn = psycopg2.connect(
 )
 cursor = conn.cursor()
 
-# ==============================
+
 # CONFIGURAÇÕES DO CONSUMER
-# ==============================
+
 consumer = KafkaConsumer(
     'transacoes-entrada',  # Mesmo tópico do producer
     bootstrap_servers='localhost:9092',
@@ -31,9 +27,9 @@ consumer = KafkaConsumer(
 
 print("\n🟢 Consumer conectado! Aguardando mensagens...\n")
 
-# ==============================
+
 # FUNÇÃO DE INSERÇÃO NO BANCO
-# ==============================
+
 def salvar_transacao(transacao, alerta=None):
     cursor.execute("""
         INSERT INTO transacoes (id_transacao, id_cliente, valor, country, city, hora, fraude, motivos, raw)
@@ -47,14 +43,14 @@ def salvar_transacao(transacao, alerta=None):
         transacao["hora"],
         bool(alerta),           # true se houver fraude
         alerta if alerta else None,
-        json.dumps(transacao)   # guarda a transação completa
+        json.dumps(transacao)   
     ))
     conn.commit()
 
 
-# ==============================
+
 # REGRAS DE DETECÇÃO DE FRAUDE
-# ==============================
+
 def detectar_fraude(transacao):
     alertas = []
     id_cliente = transacao["id_cliente"]

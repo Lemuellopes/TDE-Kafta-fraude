@@ -3,7 +3,7 @@ import json
 import psycopg2
 from datetime import datetime, timedelta
 
-# CONFIGURAÇÕES DO BANCO DE DADOS
+
 
 conn = psycopg2.connect(
     host="localhost",
@@ -14,10 +14,9 @@ conn = psycopg2.connect(
 cursor = conn.cursor()
 
 
-# CONFIGURAÇÕES DO CONSUMER
 
 consumer = KafkaConsumer(
-    'transacoes-entrada',  # Mesmo tópico do producer
+    'transacoes-entrada',  
     bootstrap_servers='localhost:9092',
     auto_offset_reset='earliest',
     enable_auto_commit=True,
@@ -28,7 +27,7 @@ consumer = KafkaConsumer(
 print("\n🟢 Consumer conectado! Aguardando mensagens...\n")
 
 
-# FUNÇÃO DE INSERÇÃO NO BANCO
+
 
 def salvar_transacao(transacao, alerta=None):
     cursor.execute("""
@@ -49,7 +48,7 @@ def salvar_transacao(transacao, alerta=None):
 
 
 
-# REGRAS DE DETECÇÃO DE FRAUDE
+
 
 def detectar_fraude(transacao):
     alertas = []
@@ -85,7 +84,7 @@ def detectar_fraude(transacao):
     return ", ".join(alertas) if alertas else None
 
 
-    # 3️⃣ Regra GEO_10m — cidades diferentes em 10 min
+
     cursor.execute("""
         SELECT DISTINCT city FROM transacoes
         WHERE id_cliente = %s
@@ -97,9 +96,6 @@ def detectar_fraude(transacao):
 
     return alerta
 
-# ==============================
-# LOOP PRINCIPAL
-# ==============================
 for msg in consumer:
     transacao = msg.value
     alerta = detectar_fraude(transacao)

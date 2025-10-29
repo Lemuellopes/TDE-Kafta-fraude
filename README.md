@@ -35,7 +35,13 @@ python producer/producer.py
 ### 4. Rode o Consumer (detecção de fraude):
 ```bash
 python consumer/consumer.py
+
 ```
+### Limpar a tabela antes de rodar o consumer (importante limpar, antes de exexutar o consumer)
+docker exec -it tde-kafta-postgres-1 psql -U tde -d tde_db
+
+TRUNCATE TABLE transacoes;
+\q
 
 ---
 

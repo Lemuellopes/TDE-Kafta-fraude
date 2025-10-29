@@ -3,6 +3,9 @@ import json
 import psycopg2
 from datetime import datetime, timedelta
 
+# Função que gera transações aleatórias para o Kafka
+
+
 # ==============================
 # CONFIGURAÇÕES DO BANCO DE DADOS
 # ==============================

@@ -5,6 +5,9 @@ import uuid
 import time
 from datetime import datetime
 
+# Função que detecta fraudes e salva no banco
+
+
 fake = Faker()
 
 # Configura o produtor Kafka
